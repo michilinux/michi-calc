@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Packaging:** the `.deb` and `.rpm` file names no longer contain a `~`, which GitHub rewrites, so their entries in
+  `SHA256SUMS` match the published files. Everything else is as in 0.1.0-rc1.
+
 ## 0.1.0-rc1 - 2026-12-07
 
 - **Standard and Scientific modes**, following the Windows XP calculator: memory, percent, square root and

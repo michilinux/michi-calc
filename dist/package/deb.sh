@@ -35,5 +35,7 @@ Description: Standard and Scientific calculator
  no GPU drivers.
 CONTROL
 mkdir -p "$out"
-dpkg-deb --root-owner-group -Zxz --build "$deb" "$out/michi-calc_$ver-1_amd64.deb"
-echo "$out/michi-calc_$ver-1_amd64.deb"
+# GitHub turns a ~ in an asset name into a ., which would break SHA256SUMS, so the file name has a - instead
+file=$out/michi-calc_${ver/\~/-}-1_amd64.deb
+dpkg-deb --root-owner-group -Zxz --build "$deb" "$file"
+echo "$file"
