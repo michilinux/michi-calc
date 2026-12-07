@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.1.0-rc2 - 2026-12-07
+
 - **Packaging:** the `.deb` and `.rpm` file names no longer contain a `~`, which GitHub rewrites, so their entries in
   `SHA256SUMS` match the published files. Everything else is as in 0.1.0-rc1.
 
