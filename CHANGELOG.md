@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.1.0-rc1 - 2026-12-07
+
 - **Standard and Scientific modes**, following the Windows XP calculator: memory, percent, square root and
   reciprocal; precedence and parentheses; trigonometry in degrees, radians and grads with Inv and Hyp; logarithms,
   powers, factorial, `π`, `Exp`, `F-E`, `dms` and `Int`; Hex, Dec, Oct and Bin with logic operators on 64-bit
