@@ -5,6 +5,7 @@ set -euo pipefail
 bin=$1 out=$2
 root=$(cd "$(dirname "$0")/../.." && pwd)
 ver=$(sed -n 's/^version = "\(.*\)"/\1/p' "$root/Cargo.toml" | head -1)
+ver=${ver/-/\~}   # 0.1.0-rc1 is 0.1.0~rc1: a pre-release sorts before the release
 maintainer='Mauricio Cerón Medina <ceron.maw@gmail.com>'
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
