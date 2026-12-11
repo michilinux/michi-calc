@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Metadata:** the AppStream name is Calculator, as in the desktop entry, and a 0.1.0 release that was never
+  published is no longer listed.
+
 ## 0.1.0-rc2 - 2026-12-07
 
 - **Packaging:** the `.deb` and `.rpm` file names no longer contain a `~`, which GitHub rewrites, so their entries in

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
   <id>io.github.michilinux.MichiCalc</id>
-  <name>Michi Calc</name>
+  <name>Calculator</name>
   <summary>Standard and Scientific calculator</summary>
   <developer id="io.github.michilinux">
     <name>Michi Linux</name>
@@ -55,6 +55,5 @@
   <releases>
     <release version="0.1.0-rc2" date="2026-12-07"/>
     <release version="0.1.0-rc1" date="2026-12-07"/>
-    <release version="0.1.0" date="2026-12-04"/>
   </releases>
 </component>
