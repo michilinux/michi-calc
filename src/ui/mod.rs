@@ -290,14 +290,14 @@ impl Calc {
                 .color(accent)
                 .width(22.),
             text(parens).size(12).color(accent).width(30.),
-            container(text(view.expr.clone()).size(12).color(soft))
+            container(text(view.expr.clone()).size(12).font(display_font()).color(soft))
                 .width(Length::Fill)
                 .align_right(Length::Fill)
                 .clip(true),
         ]
         .align_y(Alignment::Center)
         .height(18.);
-        let main = container(text(shown).size(size).font(weight(Weight::Medium)).color(colour))
+        let main = container(text(shown).size(size).font(display_font()).color(colour))
             .width(Length::Fill)
             .height(52.)
             .align_right(Length::Fill)
@@ -357,13 +357,24 @@ pub fn min_size(mode: Mode) -> Size {
     }
 }
 
-/// The desktop's default sans family, as fontconfig resolves it. iced's generic sans-serif is not always the
-/// one the desktop is set to.
-pub fn system_font() -> Font {
+/// Ubuntu, the interface font of Michi Linux, or the desktop's sans-serif when it is not installed.
+pub fn ui_font() -> Font {
     static FAMILY: OnceLock<Option<&'static str>> = OnceLock::new();
-    let family = FAMILY.get_or_init(|| {
+    font(&FAMILY, "Ubuntu,sans-serif")
+}
+
+/// Hack, for the numbers on the display, or the desktop's monospace when it is not installed.
+fn display_font() -> Font {
+    static FAMILY: OnceLock<Option<&'static str>> = OnceLock::new();
+    font(&FAMILY, "Hack,monospace")
+}
+
+/// The first family fontconfig resolves for `pattern`. iced's generic families are not always the ones the
+/// desktop is set to.
+fn font(cache: &'static OnceLock<Option<&'static str>>, pattern: &str) -> Font {
+    let family = cache.get_or_init(|| {
         Command::new("fc-match")
-            .args(["--format=%{family[0]}", "sans-serif"])
+            .args(["--format=%{family[0]}", pattern])
             .output()
             .ok()
             .filter(|out| out.status.success())
@@ -377,10 +388,7 @@ pub fn system_font() -> Font {
 }
 
 fn weight(weight: Weight) -> Font {
-    Font {
-        weight,
-        ..system_font()
-    }
+    Font { weight, ..ui_font() }
 }
 
 #[cfg(test)]

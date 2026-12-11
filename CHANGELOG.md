@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Fonts:** the interface uses Ubuntu and the display Hack, falling back to `sans-serif` and `monospace`.
 - **Metadata:** the AppStream name is Calculator, as in the desktop entry, and a 0.1.0 release that was never
   published is no longer listed.
 

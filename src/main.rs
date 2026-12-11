@@ -24,7 +24,7 @@ fn main() -> iced::Result {
     .title(ui::Calc::title)
     .theme(ui::Calc::theme)
     .subscription(ui::Calc::subscription)
-    .default_font(ui::system_font())
+    .default_font(ui::ui_font())
     .window(window::Settings {
         size,
         min_size: Some(min_size),
