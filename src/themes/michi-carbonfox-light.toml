@@ -12,6 +12,7 @@ text = "#242424"
 text_secondary = "#626262"
 text_tertiary = "#62626266"
 accent = "#FF9F43"
+accent_text = "#A85400"     # darker orange for text and icons, as michi-editor
 on_accent = "#242424"
 green = "#16864A"
 red = "#D93678"

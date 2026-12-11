@@ -134,8 +134,10 @@ accent = "#FF9F43"
 
 Colours are `#RRGGBB` or `#RRGGBBAA`. A theme gives only the tokens it wants to change; the others keep the values
 of the built-in theme of its `mode`. The tokens are `window`, `panel`, `card`, `card_hover`, `hairline`, `text`,
-`text_secondary`, `text_tertiary`, `accent`, `on_accent`, `green`, `red` and `warning`. A theme file named like a
-built-in theme replaces it. Changing the theme takes effect when the calculator is restarted.
+`text_secondary`, `text_tertiary`, `accent`, `accent_text`, `on_accent`, `green`, `red` and `warning`. `accent` fills
+keys and selections; `accent_text` is the orange of text and icons, darker on the light theme so it stays legible.
+A theme file named like a built-in theme replaces it. Changing the theme takes effect when the calculator is
+restarted.
 
 The built-in themes are [`src/themes/michi-carbonfox.toml`](src/themes/michi-carbonfox.toml) and
 [`src/themes/michi-carbonfox-light.toml`](src/themes/michi-carbonfox-light.toml).

@@ -76,7 +76,7 @@ impl Calc {
     /// Backspace, CE and C over the five-column grid of digits and operators.
     fn standard(&self, view: &View) -> Element<'static, Message> {
         let p = &self.palette;
-        let (panel, edge, accent) = (p.color("panel"), p.color("hairline"), p.color("accent"));
+        let (panel, edge, accent) = (p.color("panel"), p.color("hairline"), p.color("accent_text"));
         let indicator = container(
             text(if view.memory { "M" } else { "" })
                 .size(22)
@@ -114,7 +114,7 @@ impl Calc {
         let enabled = self.calc.enabled(key);
         let (fill, ink) = match kind {
             Primary => (p.color("accent"), p.color("on_accent")),
-            Operator => (p.color("card"), p.color("accent")),
+            Operator => (p.color("card"), p.color("accent_text")),
             Function | Memory | Clear => (p.color("panel"), p.color("text_secondary")),
             Number => (p.color("card"), p.color("text")),
         };

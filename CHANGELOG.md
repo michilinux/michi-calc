@@ -6,6 +6,8 @@
   warnings use `#E5C07B` instead of the accent orange. Michi Carbonfox Light is built in. A user theme falls back to
   the built-in theme of its `mode`. The unused tokens (`tooltip`, `selection`, `row_selected`, `strip*`,
   `control*`, `orange`, `blue`, `teal`, `purple`, `pink`, `indigo`) are gone, and `warning` is new.
+- **Orange text:** operators, the memory and parenthesis indicators, the statistics label and the mode icon use
+  the new `accent_text` token: `#FF9F43` on the dark theme and `#A85400` on the light one, as in michi-editor.
 - **Fonts:** the interface uses Ubuntu and the display Hack, falling back to `sans-serif` and `monospace`.
 - **Metadata:** the AppStream name is Calculator, as in the desktop entry, and a 0.1.0 release that was never
   published is no longer listed.

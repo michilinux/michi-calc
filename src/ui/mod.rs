@@ -240,7 +240,7 @@ impl Calc {
             Mode::Scientific => (Icon::ModeStandard, Mode::Standard),
         };
         let (panel, hover, edge) = (p.color("panel"), p.color("card_hover"), p.color("hairline"));
-        let toggle = button(container(assets::icon(icon, 20., p.color("accent"))).center(32.))
+        let toggle = button(container(assets::icon(icon, 20., p.color("accent_text"))).center(32.))
             .padding(0)
             .on_press(Message::Press(Key::SetMode(other)))
             .style(move |_, status| button::Style {
@@ -273,7 +273,7 @@ impl Calc {
             12..=16 => 30.,
             _ => 22.,
         };
-        let (soft, accent) = (p.color("text_secondary"), p.color("accent"));
+        let (soft, accent) = (p.color("text_secondary"), p.color("accent_text"));
         let memory = if view.memory && view.mode == Mode::Scientific {
             "M"
         } else {

@@ -229,7 +229,7 @@ impl Calc {
         let (panel, edge, accent, soft, ink, hover) = (
             p.color("panel"),
             p.color("hairline"),
-            p.color("accent"),
+            p.color("accent_text"),
             p.color("text_secondary"),
             p.color("text"),
             p.color("card_hover"),
