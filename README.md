@@ -133,9 +133,9 @@ accent = "#FF9F43"
 ```
 
 Colours are `#RRGGBB` or `#RRGGBBAA`. A theme gives only the tokens it wants to change; the others keep Michi
-Carbonfox's values. The interface uses `window`, `panel`, `card`, `card_hover`, `hairline`, `text`, `text_secondary`,
-`text_tertiary`, `accent`, `on_accent` and `red`. A theme file named like a built-in theme replaces it. Changing the
-theme takes effect when the calculator is restarted.
+Carbonfox's values. The tokens are `window`, `panel`, `card`, `card_hover`, `hairline`, `text`, `text_secondary`,
+`text_tertiary`, `accent`, `on_accent`, `green`, `red` and `warning`. A theme file named like a built-in theme
+replaces it. Changing the theme takes effect when the calculator is restarted.
 
 The built-in theme is in [`src/themes/michi-carbonfox.toml`](src/themes/michi-carbonfox.toml).
 

@@ -118,12 +118,7 @@ impl Calc {
             Function | Memory | Clear => (p.color("panel"), p.color("text_secondary")),
             Number => (p.color("card"), p.color("text")),
         };
-        let (panel, hover, pressed, dim) = (
-            p.color("panel"),
-            p.color("card_hover"),
-            p.color("hairline"),
-            p.color("text_tertiary"),
-        );
+        let (panel, hover, dim) = (p.color("panel"), p.color("card_hover"), p.color("text_tertiary"));
         // Backspace and 1/x are icons; every other key is its label.
         let scientific = self.calc.view().mode == Mode::Scientific;
         let shown = over(if enabled { ink } else { dim }, if enabled { fill } else { panel });
@@ -141,7 +136,8 @@ impl Calc {
                 let (background, text_color) = match status {
                     button::Status::Active => (fill, ink),
                     button::Status::Hovered => (hover, ink),
-                    button::Status::Pressed => (pressed, ink),
+                    // Pressing sinks the key back to the panel.
+                    button::Status::Pressed => (panel, ink),
                     button::Status::Disabled => (panel, dim),
                 };
                 button::Style {

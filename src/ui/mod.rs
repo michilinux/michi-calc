@@ -66,7 +66,7 @@ impl Calc {
                 text: p.color("text"),
                 primary: p.color("accent"),
                 success: p.color("green"),
-                warning: p.color("orange"),
+                warning: p.color("warning"),
                 danger: p.color("red"),
             },
         )
