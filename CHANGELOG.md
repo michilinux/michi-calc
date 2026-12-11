@@ -3,8 +3,9 @@
 ## Unreleased
 
 - **Themes:** Michi Carbonfox takes every colour from the Michi Linux palette: keys are a step lighter, and
-  warnings use `#E5C07B` instead of the accent orange. The unused tokens (`tooltip`, `selection`, `row_selected`,
-  `strip*`, `control*`, `orange`, `blue`, `teal`, `purple`, `pink`, `indigo`) are gone, and `warning` is new.
+  warnings use `#E5C07B` instead of the accent orange. Michi Carbonfox Light is built in. A user theme falls back to
+  the built-in theme of its `mode`. The unused tokens (`tooltip`, `selection`, `row_selected`, `strip*`,
+  `control*`, `orange`, `blue`, `teal`, `purple`, `pink`, `indigo`) are gone, and `warning` is new.
 - **Fonts:** the interface uses Ubuntu and the display Hack, falling back to `sans-serif` and `monospace`.
 - **Metadata:** the AppStream name is Calculator, as in the desktop entry, and a 0.1.0 release that was never
   published is no longer listed.

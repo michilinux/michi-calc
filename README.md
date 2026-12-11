@@ -110,7 +110,7 @@ Settings live in `$XDG_CONFIG_HOME/michi-calc/config.toml` (`~/.config/michi-cal
 key is optional:
 
 ```toml
-theme = "Michi Carbonfox"   # a built-in theme, or the name of a file in themes/
+theme = "Michi Carbonfox"   # "Michi Carbonfox", "Michi Carbonfox Light", or the name of a file in themes/
 mode = "standard"           # "standard" or "scientific"
 digit_grouping = true       # 1,234,567 or 1234567
 angle_unit = "degrees"      # "degrees", "radians" or "grads"
@@ -132,12 +132,13 @@ window = "#161616"
 accent = "#FF9F43"
 ```
 
-Colours are `#RRGGBB` or `#RRGGBBAA`. A theme gives only the tokens it wants to change; the others keep Michi
-Carbonfox's values. The tokens are `window`, `panel`, `card`, `card_hover`, `hairline`, `text`, `text_secondary`,
-`text_tertiary`, `accent`, `on_accent`, `green`, `red` and `warning`. A theme file named like a built-in theme
-replaces it. Changing the theme takes effect when the calculator is restarted.
+Colours are `#RRGGBB` or `#RRGGBBAA`. A theme gives only the tokens it wants to change; the others keep the values
+of the built-in theme of its `mode`. The tokens are `window`, `panel`, `card`, `card_hover`, `hairline`, `text`,
+`text_secondary`, `text_tertiary`, `accent`, `on_accent`, `green`, `red` and `warning`. A theme file named like a
+built-in theme replaces it. Changing the theme takes effect when the calculator is restarted.
 
-The built-in theme is in [`src/themes/michi-carbonfox.toml`](src/themes/michi-carbonfox.toml).
+The built-in themes are [`src/themes/michi-carbonfox.toml`](src/themes/michi-carbonfox.toml) and
+[`src/themes/michi-carbonfox-light.toml`](src/themes/michi-carbonfox-light.toml).
 
 ### Fonts
 

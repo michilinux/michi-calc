@@ -1,7 +1,8 @@
-//! Colour themes: Michi Carbonfox built in, others as TOML files in the themes directory.
+//! Colour themes: Michi Carbonfox and Michi Carbonfox Light built in, others as TOML files in the themes directory.
 //!
 //! The format is sysnyan's: a name, a base `mode`, and a `[colors]` table of named tokens with `#RRGGBB` or
-//! `#RRGGBBAA` values. A theme gives any of the tokens; the ones it leaves out keep Michi Carbonfox's values.
+//! `#RRGGBBAA` values. A theme gives any of the tokens; the ones it leaves out keep the values of the built-in
+//! theme of its mode.
 
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -11,7 +12,8 @@ use serde::Deserialize;
 
 pub const DEFAULT: &str = "Michi Carbonfox";
 
-const BUILT_IN: &str = include_str!("themes/michi-carbonfox.toml");
+const DARK: &str = include_str!("themes/michi-carbonfox.toml");
+const LIGHT: &str = include_str!("themes/michi-carbonfox-light.toml");
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -59,7 +61,7 @@ impl Palette {
     }
 }
 
-/// The theme called `name`: a TOML file in `dir`, or the built-in Michi Carbonfox. Anything that goes wrong
+/// The theme called `name`: a TOML file in `dir`, or a built-in theme, or Michi Carbonfox. Anything that goes wrong
 /// (no such theme, a file that does not parse, a bad colour) comes back as a warning to show; it never fails.
 pub fn load(name: &str, dir: &Path) -> (Palette, Option<String>) {
     let mut files: Vec<_> = std::fs::read_dir(dir)
@@ -84,19 +86,23 @@ pub fn load(name: &str, dir: &Path) -> (Palette, Option<String>) {
             },
         }
     }
+    let found = [DARK, LIGHT].map(parse).into_iter().find(|p| p.name == name);
     let mut warnings = Vec::new();
-    if name != DEFAULT {
+    if found.is_none() {
         warnings.push(format!("theme \"{name}\" not found, using {DEFAULT}"));
     }
     if !skipped.is_empty() {
         warnings.push(format!("skipped theme files: {}", skipped.join("; ")));
     }
-    (built_in(), (!warnings.is_empty()).then(|| warnings.join(". ")))
+    (
+        found.unwrap_or_else(|| built_in(Mode::Dark)),
+        (!warnings.is_empty()).then(|| warnings.join(". ")),
+    )
 }
 
-/// A user theme laid over the built-in one, so a token it leaves out keeps the built-in value.
+/// A user theme laid over the built-in one of its mode, so a token it leaves out keeps the built-in value.
 fn resolve(raw: Raw) -> (Palette, Option<String>) {
-    let mut colors = built_in().colors;
+    let mut colors = built_in(raw.mode).colors;
     let mut warnings = Vec::new();
     for (token, value) in raw.colors {
         match (colors.get_mut(&token), colour(&value)) {
@@ -116,8 +122,15 @@ fn resolve(raw: Raw) -> (Palette, Option<String>) {
     )
 }
 
-fn built_in() -> Palette {
-    let raw: Raw = toml::from_str(BUILT_IN).expect("the built-in theme parses");
+fn built_in(mode: Mode) -> Palette {
+    parse(match mode {
+        Mode::Dark => DARK,
+        Mode::Light => LIGHT,
+    })
+}
+
+fn parse(text: &str) -> Palette {
+    let raw: Raw = toml::from_str(text).expect("the built-in theme parses");
     let colors = raw
         .colors
         .iter()
@@ -174,6 +187,26 @@ mod tests {
     }
 
     #[test]
+    fn michi_carbonfox_light_is_built_in_with_the_same_tokens() {
+        let (p, warning) = load("Michi Carbonfox Light", &missing());
+        assert_eq!(
+            (p.name.as_str(), p.mode, warning),
+            ("Michi Carbonfox Light", Mode::Light, None)
+        );
+        assert_eq!(p.color("window"), hsla(0xF4F4F2FF));
+        let keys = |p: Palette| p.colors.into_keys().collect::<Vec<_>>();
+        assert_eq!(keys(p), keys(built_in(Mode::Dark)));
+    }
+
+    #[test]
+    fn a_partial_light_theme_keeps_the_light_values() {
+        let dir = Dir::new("light", &[("l.toml", "name = \"L\"\nmode = \"light\"\n")]);
+        let (p, warning) = load("L", &dir.0);
+        assert_eq!(warning, None);
+        assert_eq!(p.color("window"), built_in(Mode::Light).color("window"));
+    }
+
+    #[test]
     fn colours_take_six_or_eight_hex_digits() {
         assert_eq!(colour("#FF9F4333"), Some(hsla(0xFF9F4333)));
         assert!(colour("#FF9F4333").unwrap().a < 0.25);
@@ -184,7 +217,7 @@ mod tests {
 
     #[test]
     fn a_user_theme_loads_by_name() {
-        let tokens: String = built_in()
+        let tokens: String = built_in(Mode::Dark)
             .colors
             .keys()
             .map(|k| format!("{k} = \"#112233\"\n"))
@@ -214,7 +247,7 @@ mod tests {
         let (p, warning) = load("P", &dir.0);
         assert_eq!(warning, None);
         assert_eq!(p.color("window"), hsla(0x010203FF));
-        assert_eq!(p.color("panel"), built_in().color("panel"));
+        assert_eq!(p.color("panel"), built_in(Mode::Dark).color("panel"));
     }
 
     #[test]
@@ -227,7 +260,7 @@ mod tests {
             )],
         );
         let (p, warning) = load("B", &dir.0);
-        assert_eq!(p.color("window"), built_in().color("window"));
+        assert_eq!(p.color("window"), built_in(Mode::Dark).color("window"));
         assert_eq!(p.color("accent"), hsla(0x010203FF));
         assert!(warning.unwrap().contains("window"));
     }
