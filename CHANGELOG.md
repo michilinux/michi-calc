@@ -9,6 +9,7 @@
 - **Orange text:** operators, the memory and parenthesis indicators, the statistics label and the mode icon use
   the new `accent_text` token: `#FF9F43` on the dark theme and `#A85400` on the light one, as in michi-editor.
 - **Fonts:** the interface uses Ubuntu and the display Hack, falling back to `sans-serif` and `monospace`.
+- **Icon:** a new icon, in the style of the other Michi Linux apps.
 - **Metadata:** the AppStream name is Calculator, as in the desktop entry, and a 0.1.0 release that was never
   published is no longer listed.
 
