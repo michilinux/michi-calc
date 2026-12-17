@@ -14,9 +14,21 @@ pub enum Icon {
     Inverse,
     ModeScientific,
     ModeStandard,
+    Add,
+    Subtract,
+    Multiply,
+    Divide,
+    Equals,
+    Sign,
+    Sqrt,
+    Percent,
+    Pi,
+    Point,
+    ParenOpen,
+    ParenClose,
 }
 
-const ALL: [(Icon, &[u8]); 5] = [
+const ALL: [(Icon, &[u8]); 17] = [
     (Icon::Backspace, include_bytes!("../../assets/icons/backspace.svg")),
     (Icon::Close, include_bytes!("../../assets/icons/close.svg")),
     (Icon::Inverse, include_bytes!("../../assets/icons/inverse.svg")),
@@ -28,6 +40,18 @@ const ALL: [(Icon, &[u8]); 5] = [
         Icon::ModeStandard,
         include_bytes!("../../assets/icons/mode-standard.svg"),
     ),
+    (Icon::Add, include_bytes!("../../assets/icons/add.svg")),
+    (Icon::Subtract, include_bytes!("../../assets/icons/subtract.svg")),
+    (Icon::Multiply, include_bytes!("../../assets/icons/multiply.svg")),
+    (Icon::Divide, include_bytes!("../../assets/icons/divide.svg")),
+    (Icon::Equals, include_bytes!("../../assets/icons/equals.svg")),
+    (Icon::Sign, include_bytes!("../../assets/icons/sign.svg")),
+    (Icon::Sqrt, include_bytes!("../../assets/icons/sqrt.svg")),
+    (Icon::Percent, include_bytes!("../../assets/icons/percent.svg")),
+    (Icon::Pi, include_bytes!("../../assets/icons/pi.svg")),
+    (Icon::Point, include_bytes!("../../assets/icons/point.svg")),
+    (Icon::ParenOpen, include_bytes!("../../assets/icons/paren-open.svg")),
+    (Icon::ParenClose, include_bytes!("../../assets/icons/paren-close.svg")),
 ];
 
 impl Icon {

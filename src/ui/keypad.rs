@@ -119,12 +119,25 @@ impl Calc {
             Number => (p.color("card"), p.color("text")),
         };
         let (panel, hover, dim) = (p.color("panel"), p.color("card_hover"), p.color("text_tertiary"));
-        // Backspace and 1/x are icons; every other key is its label.
+        // Symbols are icons, so they share the stroke of the rest; digits, letters and words are text.
         let scientific = self.calc.view().mode == Mode::Scientific;
         let shown = over(if enabled { ink } else { dim }, if enabled { fill } else { panel });
+        let symbol = |i| assets::icon(i, if scientific { 22. } else { 26. }, shown);
         let glyph: Element<'static, Message> = match key {
             Back => assets::icon(Icon::Backspace, if scientific { 28. } else { 34. }, shown),
             Fn(Func::Recip) => assets::icon(Icon::Inverse, 28., shown),
+            Add => symbol(Icon::Add),
+            Sub => symbol(Icon::Subtract),
+            Mul => symbol(Icon::Multiply),
+            Div => symbol(Icon::Divide),
+            Equals => symbol(Icon::Equals),
+            Sign => symbol(Icon::Sign),
+            Fn(Func::Sqrt) => symbol(Icon::Sqrt),
+            Percent => symbol(Icon::Percent),
+            Pi => symbol(Icon::Pi),
+            Point => symbol(Icon::Point),
+            Open => symbol(Icon::ParenOpen),
+            Close => symbol(Icon::ParenClose),
             _ => text(label).size(Pixels(if kind == Memory { 13. } else { 18. })).into(),
         };
         button(container(glyph).center(Length::Fill))
