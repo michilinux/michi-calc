@@ -1,13 +1,20 @@
 <p align="center"><img src="assets/logo.svg" alt="michi-calc" width="128"></p>
 
-# michi-calc
+<h1 align="center">michi-calc</h1>
 
-A desktop calculator for Linux, written in Rust with [Iced](https://iced.rs). Its functions and key layout follow
-the calculator that shipped with Windows XP, Standard and Scientific, in a modern interface themed with Michi
-Carbonfox by default.
+<p align="center">A desktop calculator for Linux with the Standard and Scientific modes of the Windows XP calculator.</p>
 
-It is made for [Michi Linux](https://github.com/michilinux). Linux is the target; Windows and macOS may follow, and
-nothing in the calculation engine depends on the platform.
+<p align="center">
+  <a href="https://github.com/michilinux/michi-calc/releases"><img alt="Release" src="https://img.shields.io/github/v/release/michilinux/michi-calc?include_prereleases&style=flat-square&labelColor=282828&color=FF9F43"></a>
+  <a href="https://github.com/michilinux/michi-calc/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/michilinux/michi-calc/ci.yml?style=flat-square&labelColor=282828&label=CI"></a>
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3A3A3A?style=flat-square&labelColor=282828">
+  <img alt="Rust 1.88 or newer" src="https://img.shields.io/badge/rust-1.88%2B-3A3A3A?style=flat-square&labelColor=282828&logo=rust&logoColor=white">
+</p>
+
+michi-calc is written in Rust with [Iced](https://iced.rs). Its functions and key layout follow the calculator that
+shipped with Windows XP, in a modern interface themed with Michi Carbonfox by default. It is made for
+[Michi Linux](https://github.com/michilinux). Linux is the target. Windows and macOS may follow, and nothing in the
+calculation engine depends on the platform.
 
 <p align="center">
   <img src="docs/screenshots/standard.png" alt="Standard mode" width="260">
@@ -28,8 +35,8 @@ nothing in the calculation engine depends on the platform.
 - Copy and paste with `Ctrl+C` and `Ctrl+V`, and the whole calculator from the keyboard.
 - Themes in TOML files, in the same format as [sysnyan](https://github.com/michilinux/sysnyan).
 
-Numbers are `f64`, shown with 15 significant digits, so `0.1 + 0.2` reads `0.3`. There is no arbitrary-precision
-arithmetic, which XP had.
+Numbers are `f64`, shown with 15 significant digits, so `0.1 + 0.2` reads `0.3`. XP had arbitrary-precision
+arithmetic; michi-calc does not.
 
 ## Install
 
@@ -62,8 +69,8 @@ just release X.Y.Z    # check, bump the version, tag it and push; GitHub builds 
 
 ## Window
 
-The window has no system title bar. Its top row is its own: the mode button, an empty area that drags the window,
-and a close button.
+The window has no system title bar. Its top row holds the mode button, an empty area that drags the window, and a
+close button.
 
 Each mode has its own window size and minimum, and the window asks for the one that fits when you switch modes. The
 compositor has the last word. A tiling layout sizes windows itself, and some compositors mark floating windows as
@@ -150,7 +157,7 @@ fontconfig. On Fedora, Fira Code is the `fira-code-fonts` package. Without these
 
 ## Status
 
-Early. The calculation engine, the keyboard map, the themes and the settings have unit tests; the interface is
+michi-calc is at an early stage. The calculation engine, the keyboard map, the themes and the settings have unit tests; the interface is
 checked by running it, on Umbriel. Other compositors and desktops are untested, and the `.deb` has not been
 installed on Debian or Ubuntu.
 
