@@ -2,7 +2,7 @@
 
 <h1 align="center">michi-calc</h1>
 
-<p align="center">A desktop calculator for Linux with the Standard and Scientific modes of the Windows XP calculator.</p>
+<p align="center">A desktop calculator for Linux with Standard and Scientific modes.</p>
 
 <p align="center">
   <a href="https://github.com/michilinux/michi-calc/releases"><img alt="Release" src="https://img.shields.io/github/v/release/michilinux/michi-calc?include_prereleases&style=flat-square&labelColor=282828&color=FF9F43"></a>
@@ -11,8 +11,8 @@
   <img alt="Rust 1.88 or newer" src="https://img.shields.io/badge/rust-1.88%2B-3A3A3A?style=flat-square&labelColor=282828&logo=rust&logoColor=white">
 </p>
 
-michi-calc is written in Rust with [Iced](https://iced.rs). Its functions and key layout follow the calculator that
-shipped with Windows XP, in a modern interface themed with Michi Carbonfox by default. It is made for
+michi-calc is written in Rust with [Iced](https://iced.rs). It has a Standard and a Scientific mode, in a modern
+interface themed with Michi Carbonfox by default. It is made for
 [Michi Linux](https://github.com/michilinux). Linux is the target. Windows and macOS may follow, and nothing in the
 calculation engine depends on the platform.
 
@@ -23,9 +23,9 @@ calculation engine depends on the platform.
 
 ## Features
 
-- Standard has the XP key set: memory (MC, MR, MS, M+), `%`, square root and `1/x`. Operations chain left to right,
-  as they did in XP, and `=` repeats the last operation.
-- Scientific has XP's grid of keys:
+- Standard has memory (MC, MR, MS, M+), `%`, square root and `1/x`. Operations chain left to right, and `=` repeats
+  the last operation.
+- Scientific adds a grid of function keys:
   - Operator precedence and parentheses.
   - Trigonometry in degrees, radians or grads, with Inv (inverse) and Hyp (hyperbolic).
   - `ln`, `log`, `x^y`, `x²`, `x³`, `n!`, `π`, `Exp`, `F-E`, `dms` and `Int`.
@@ -33,10 +33,10 @@ calculation engine depends on the platform.
   - Statistics: `Sta`, `Dat`, `Ave`, `Sum` and `s`, with the Inv forms.
 - One icon button switches between Standard and Scientific; there is no menu bar.
 - Copy and paste with `Ctrl+C` and `Ctrl+V`, and the whole calculator from the keyboard.
-- Themes in TOML files, in the same format as [sysnyan](https://github.com/michilinux/sysnyan).
+- Themes in TOML files.
 
-Numbers are `f64`, shown with 15 significant digits, so `0.1 + 0.2` reads `0.3`. XP had arbitrary-precision
-arithmetic; michi-calc does not.
+Numbers are `f64`, shown with 15 significant digits, so `0.1 + 0.2` reads `0.3`. There is no arbitrary-precision
+arithmetic.
 
 ## Install
 
@@ -79,7 +79,7 @@ cramped; resize it by hand. Other compositors have not been tested.
 
 ## Keyboard
 
-Every key can be pressed from the keyboard. The map is XP's, with `Ctrl` shortcuts for the rest.
+Every key can be pressed from the keyboard. `Ctrl` shortcuts cover the keys that have no letter of their own.
 
 | Key | Does |
 | --- | --- |
