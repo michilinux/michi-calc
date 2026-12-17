@@ -144,7 +144,7 @@ The built-in themes are [`src/themes/michi-carbonfox.toml`](src/themes/michi-car
 
 ### Fonts
 
-The interface uses Ubuntu and the display uses Hack, as Michi Linux does. Without them, fontconfig's `sans-serif` and
+The interface uses Ubuntu and the display uses Fira Code, as Michi Linux does. Without them, fontconfig's `sans-serif` and
 `monospace` take their place.
 
 ## Status

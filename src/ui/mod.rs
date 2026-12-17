@@ -364,10 +364,10 @@ pub fn ui_font() -> Font {
     font(&FAMILY, "Ubuntu,sans-serif")
 }
 
-/// Hack, for the numbers on the display, or the desktop's monospace when it is not installed.
+/// Fira Code, for the numbers on the display, or the desktop's monospace when it is not installed.
 fn display_font() -> Font {
     static FAMILY: OnceLock<Option<&'static str>> = OnceLock::new();
-    font(&FAMILY, "Hack,monospace")
+    font(&FAMILY, "Fira Code,monospace")
 }
 
 /// The first family fontconfig resolves for `pattern`. iced's generic families are not always the ones the
