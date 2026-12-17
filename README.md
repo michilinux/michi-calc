@@ -44,8 +44,8 @@ Each [release](https://github.com/michilinux/michi-calc/releases) has these file
 
 | File | For |
 | --- | --- |
-| `michi-calc_X.Y.Z-1_amd64.deb` | Debian and Ubuntu: `sudo apt install ./michi-calc_X.Y.Z-1_amd64.deb` |
-| `michi-calc-X.Y.Z-1.x86_64.rpm` | Fedora: `sudo dnf install ./michi-calc-X.Y.Z-1.x86_64.rpm` |
+| `michi-calc_X.Y.Z-1_amd64.deb` | systems that use deb packages |
+| `michi-calc-X.Y.Z-1.x86_64.rpm` | systems that use RPM packages |
 | `michi-calc-X.Y.Z-x86_64.AppImage` | anywhere: make it executable and run it |
 | `michi-calc-X.Y.Z-x86_64.tar.gz` | the install tree, to unpack into `/usr` or `/usr/local` |
 
