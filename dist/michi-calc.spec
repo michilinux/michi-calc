@@ -22,9 +22,9 @@ cp -a %{stagedir}/. %{buildroot}/
 
 %files
 /usr/bin/michi-calc
-/usr/share/applications/io.github.michilinux.MichiCalc.desktop
-/usr/share/metainfo/io.github.michilinux.MichiCalc.metainfo.xml
-/usr/share/icons/hicolor/scalable/apps/io.github.michilinux.MichiCalc.svg
-/usr/share/icons/hicolor/symbolic/apps/io.github.michilinux.MichiCalc-symbolic.svg
+/usr/share/applications/com.michilinux.MichiCalc.desktop
+/usr/share/metainfo/com.michilinux.MichiCalc.metainfo.xml
+/usr/share/icons/hicolor/scalable/apps/com.michilinux.MichiCalc.svg
+/usr/share/icons/hicolor/symbolic/apps/com.michilinux.MichiCalc-symbolic.svg
 /usr/share/licenses/michi-calc/LICENSE
 /usr/share/doc/michi-calc/README.md

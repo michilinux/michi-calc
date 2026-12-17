@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.michilinux.MichiCalc</id>
+  <id>com.michilinux.MichiCalc</id>
   <name>Calculator</name>
   <summary>Standard and Scientific calculator</summary>
-  <developer id="io.github.michilinux">
+  <developer id="com.michilinux">
     <name>Michi Linux</name>
   </developer>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
-  <launchable type="desktop-id">io.github.michilinux.MichiCalc.desktop</launchable>
+  <launchable type="desktop-id">com.michilinux.MichiCalc.desktop</launchable>
   <description>
     <p>
       A desktop calculator with Standard and Scientific modes, in a modern interface themed with Michi
