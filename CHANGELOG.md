@@ -10,6 +10,8 @@
   the new `accent_text` token: `#FF9F43` on the dark theme and `#A85400` on the light one, as in michi-editor.
 - **Fonts:** the interface uses Ubuntu and the display Hack, falling back to `sans-serif` and `monospace`.
 - **Icon:** a new icon, in the style of the other Michi Linux apps.
+- **Keypad icons:** the symbol keys (`+ − × ÷ = ± √ % π .` and the parentheses) are drawn as icons, like backspace and
+  1/x, so they share one stroke. The warning bar closes with an icon instead of a `×`.
 - **Metadata:** the AppStream name is Calculator, as in the desktop entry, and a 0.1.0 release that was never
   published is no longer listed.
 
