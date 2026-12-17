@@ -15,5 +15,5 @@ accent = "#FF9F43"
 accent_text = "#FF9F43"     # the identity orange as text and icons
 on_accent = "#161616"
 green = "#25BE6A"
-red = "#EE5396"
+red = "#F87171"
 warning = "#E5C07B"
