@@ -72,7 +72,7 @@ impl Calc {
         }
     }
 
-    /// XP's Standard layout: the memory keys in a column on the left under the memory indicator, and beside them
+    /// The Standard layout: the memory keys in a column on the left under the memory indicator, and beside them
     /// Backspace, CE and C over the five-column grid of digits and operators.
     fn standard(&self, view: &View) -> Element<'static, Message> {
         let p = &self.palette;

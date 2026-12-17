@@ -27,7 +27,7 @@ pub fn name(key: &iced::keyboard::Key) -> Option<String> {
 
 /// The calculator key for a keystroke, if it has one. `key` is the key's name ("enter", "7"), `key_char` the
 /// character it types ("+" for Shift and "="), which decides the operators, and `ctrl` whether Ctrl (Cmd on
-/// macOS) is held. The map is XP's, except that Ctrl+U is `s` (the deviation) and Ctrl+1 / Ctrl+2 pick the mode.
+/// macOS) is held. Ctrl+U is `s` (the deviation) and Ctrl+1 / Ctrl+2 pick the mode.
 pub fn key_for(key: &str, key_char: Option<&str>, ctrl: bool) -> Option<Key> {
     if ctrl {
         return Some(match key {

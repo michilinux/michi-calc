@@ -1,4 +1,4 @@
-//! Scientific mode: XP's key grid, the base and angle selectors, Inv and Hyp, and the statistics strip.
+//! Scientific mode: the key grid, the base and angle selectors, Inv and Hyp, and the statistics strip.
 
 use iced::widget::{Space, button, column, container, row, text};
 use iced::{Alignment, Element, Length, Pixels};
@@ -11,7 +11,7 @@ use crate::engine::{Angle, Base, Func, Key, View};
 use Key::*;
 use Kind::*;
 
-/// XP's Scientific grid: five rows, each in five groups (statistics, functions, memory, numbers, logic).
+/// The Scientific grid: five rows, each in five groups (statistics, functions, memory, numbers, logic).
 const GRID: [[&[Def]; 5]; 5] = [
     [
         &[("Sta", Sta, Function)],

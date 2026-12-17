@@ -1,6 +1,6 @@
 //! Colour themes: Michi Carbonfox and Michi Carbonfox Light built in, others as TOML files in the themes directory.
 //!
-//! The format is sysnyan's: a name, a base `mode`, and a `[colors]` table of named tokens with `#RRGGBB` or
+//! A theme file has a name, a base `mode`, and a `[colors]` table of named tokens with `#RRGGBB` or
 //! `#RRGGBBAA` values. A theme gives any of the tokens; the ones it leaves out keep the values of the built-in
 //! theme of its mode.
 
