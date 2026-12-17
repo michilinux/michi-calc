@@ -23,14 +23,14 @@
 
 ## 0.1.0-rc1 - 2026-12-07
 
-- **Standard and Scientific modes**, following the Windows XP calculator: memory, percent, square root and
+- **Standard and Scientific modes**: memory, percent, square root and
   reciprocal; precedence and parentheses; trigonometry in degrees, radians and grads with Inv and Hyp; logarithms,
   powers, factorial, `π`, `Exp`, `F-E`, `dms` and `Int`; Hex, Dec, Oct and Bin with logic operators on 64-bit
   integers; and statistics.
 - **Interface:** a modern layout with a visible mode selector, drawn from theme tokens. Each mode has its own
   window size and minimum; the compositor has the last word, and a tiling one sizes the window itself.
-- **Themes:** Michi Carbonfox is built in; other themes are TOML files in `~/.config/michi-calc/themes/`, in
-  sysnyan's format.
+- **Themes:** Michi Carbonfox is built in; other themes are TOML files in `~/.config/michi-calc/themes/`, as TOML
+  files with a name, a base `mode` and a `[colors]` table.
 - **Settings:** `~/.config/michi-calc/config.toml` sets the theme, the starting mode, digit grouping and the angle
   unit. A bad file gives the defaults and a warning in the window.
 - **Keyboard and clipboard:** every key works from the keyboard, and `Ctrl+C` / `Ctrl+V` copy and paste the display.
