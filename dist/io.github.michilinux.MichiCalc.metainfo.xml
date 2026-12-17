@@ -11,10 +11,10 @@
   <launchable type="desktop-id">io.github.michilinux.MichiCalc.desktop</launchable>
   <description>
     <p>
-      A desktop calculator whose functions and key layout follow the calculator that shipped with Windows XP, in a
-      modern interface themed with Michi Carbonfox.
+      A desktop calculator with Standard and Scientific modes, in a modern interface themed with Michi
+      Carbonfox.
     </p>
-    <p>Standard mode has memory, percent, square root and reciprocal, and chains operations as XP did.</p>
+    <p>Standard mode has memory, percent, square root and reciprocal, and chains operations left to right.</p>
     <p>
       Scientific mode adds operator precedence and parentheses, trigonometry in degrees, radians or grads, logarithms
       and powers, Hex, Dec, Oct and Bin with logic operators, and statistics.

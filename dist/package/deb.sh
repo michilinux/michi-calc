@@ -30,9 +30,8 @@ Section: math
 Priority: optional
 Homepage: https://github.com/michilinux/michi-calc
 Description: Standard and Scientific calculator
- A calculator whose functions and key layout follow the Windows XP one, in a
- modern interface themed with Michi Carbonfox. It draws on the CPU and needs
- no GPU drivers.
+ A calculator with Standard and Scientific modes, in a modern interface themed
+ with Michi Carbonfox. It draws on the CPU and needs no GPU drivers.
 CONTROL
 mkdir -p "$out"
 # GitHub turns a ~ in an asset name into a ., which would break SHA256SUMS, so the file name has a - instead

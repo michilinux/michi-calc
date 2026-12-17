@@ -13,9 +13,8 @@ AutoReqProv: no
 Requires:   libwayland-client, libxkbcommon, libxkbcommon-x11, libX11, libX11-xcb, libxcb, libXcursor, libXi, fontconfig, hicolor-icon-theme
 
 %description
-A calculator whose functions and key layout follow the Windows XP one, in a
-modern interface themed with Michi Carbonfox. It draws on the CPU and needs no
-GPU drivers.
+A calculator with Standard and Scientific modes, in a modern interface themed
+with Michi Carbonfox. It draws on the CPU and needs no GPU drivers.
 
 %install
 mkdir -p %{buildroot}
