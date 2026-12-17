@@ -152,8 +152,7 @@ The built-in themes are [`src/themes/michi-carbonfox.toml`](src/themes/michi-car
 ### Fonts
 
 The interface uses Ubuntu and the display uses Fira Code, as Michi Linux does. Both are looked up by name through
-fontconfig. On Fedora, Fira Code is the `fira-code-fonts` package. Without these fonts, fontconfig's `sans-serif` and
-`monospace` take their place.
+fontconfig. Without these fonts, fontconfig's `sans-serif` and `monospace` take their place.
 
 ## Status
 
