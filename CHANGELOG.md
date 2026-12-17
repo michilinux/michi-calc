@@ -2,13 +2,14 @@
 
 ## Unreleased
 
+- **Errors:** messages and the danger colour use the red of the Michi Linux palette (`#F87171` dark, `#B91C1C` light) instead of pink.
 - **Themes:** Michi Carbonfox takes every colour from the Michi Linux palette: keys are a step lighter, and
   warnings use `#E5C07B` instead of the accent orange. Michi Carbonfox Light is built in. A user theme falls back to
   the built-in theme of its `mode`. The unused tokens (`tooltip`, `selection`, `row_selected`, `strip*`,
   `control*`, `orange`, `blue`, `teal`, `purple`, `pink`, `indigo`) are gone, and `warning` is new.
 - **Orange text:** operators, the memory and parenthesis indicators, the statistics label and the mode icon use
   the new `accent_text` token: `#FF9F43` on the dark theme and `#A85400` on the light one, as in michi-editor.
-- **Fonts:** the interface uses Ubuntu and the display Hack, falling back to `sans-serif` and `monospace`.
+- **Fonts:** the interface uses Ubuntu and the display Fira Code, falling back to `sans-serif` and `monospace`.
 - **Icon:** a new icon, in the style of the other Michi Linux apps.
 - **Keypad icons:** the symbol keys (`+ − × ÷ = ± √ % π .` and the parentheses) are drawn as icons, like backspace and
   1/x, so they share one stroke. The warning bar closes with an icon instead of a `×`.
