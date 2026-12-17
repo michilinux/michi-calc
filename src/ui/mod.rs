@@ -179,18 +179,19 @@ impl Calc {
     fn warning_bar(&self) -> Option<Element<'static, Message>> {
         let message = self.warning.clone()?;
         let p = &self.palette;
-        let (card, edge, soft, ink, hover) = (
+        let (card, edge, soft, hover) = (
             p.color("card"),
             p.color("red"),
             p.color("text_secondary"),
-            p.color("text"),
-            p.color("red"),
+            p.color("card_hover"),
         );
-        let dismiss = button(text("×").size(16))
-            .padding([0, 6])
+        // iced does not pass the button's state to the icon, so hover shows on the background instead.
+        let dismiss = button(container(assets::icon(Icon::Close, 14., soft)).center(22.))
+            .padding(0)
             .on_press(Message::DismissWarning)
             .style(move |_, status| button::Style {
-                text_color: if status == button::Status::Hovered { hover } else { ink },
+                background: (status != button::Status::Active).then(|| hover.into()),
+                border: iced::border::rounded(4),
                 ..button::Style::default()
             });
         Some(
