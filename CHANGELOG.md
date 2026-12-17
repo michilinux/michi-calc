@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Packaging: the application id is now `com.michilinux.MichiCalc`, after the michilinux.com domain. The desktop entry, the metainfo file and the icons take the new name.
 - **Errors:** messages and the danger colour use the red of the Michi Linux palette (`#F87171` dark, `#B91C1C` light) instead of pink.
 - **Themes:** Michi Carbonfox takes every colour from the Michi Linux palette: keys are a step lighter, and
   warnings use `#E5C07B` instead of the accent orange. Michi Carbonfox Light is built in. A user theme falls back to
